@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+    <link rel="stylesheet" type="text/css" href="login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+<a href="index.php" class="return-btn">Back</a>
+
+<div class="main">
+    <input type="checkbox" id="chk" aria-hidden="true">
+    
+    <div class="login">
+        <form name="Login" onsubmit="return loguser()">
+            <label for="chk" aria-hidden="true">Login</label>
+            <input type="text" name="username" placeholder="User name" >
+            <input type="password" name="password" placeholder="Password" >
+            <button type="submit">Login</button>
+        </form>
+    </div>
+    
+    <div class="help">
+        <form name="Signup" onsubmit="return signuser()">
+            <label for="chk" aria-hidden="true">Sign Up</label>
+            <input type="text" name="username" placeholder="User name" >
+            <input type="email" name="email" placeholder="Email" >
+            <input type="password" name="password" placeholder="Password" >
+            <button type="submit">Signup</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function loguser() {
+        let username = document.forms["Login"]["username"].value;
+        let password = document.forms["Login"]["password"].value;
+        
+        if (username.trim() === "" || password.trim() === "") {
+            alert("All fields must be filled out");
+            return false;
+        }
+
+        alert("Thankyou For Visiting Us Again");
+        window.location.href = "index.html";
+        return false;
+    }
+    
+    function signuser() {
+        let username = document.forms["Signup"]["username"].value;
+        let email = document.forms["Signup"]["email"].value;
+        let password = document.forms["Signup"]["password"].value;
+        let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        
+        if (username.trim() === "" || email.trim() === "" || password.trim() === "") {
+            alert("All fields must be filled out");
+            return false;
+        }
+        
+        if (!emailPattern.test(email)) {
+            alert("Invalid email ");
+            return false;
+        }
+        
+        if (password.length < 6) {
+            alert("Password must be at least 6 characters long");
+            return false;
+        }
+
+        alert("Thankyou For Joining Us");
+        window.location.href = "index.html";
+        return false;
+    }
+</script>
+
+</body>
+</html>
